@@ -54,6 +54,9 @@ secrets.json
 *.swp
 *.swo
 
+# Pipeline cache
+.ingested_cache.json
+
 # OS
 .DS_Store
 Thumbs.db

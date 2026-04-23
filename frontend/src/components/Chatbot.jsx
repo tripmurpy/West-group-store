@@ -3,12 +3,15 @@ import { Coffee, MoreVertical, Send, Smile } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
 import { MessageBubble } from './MessageBubble';
 import { TypingIndicator } from './TypingIndicator';
+import { sendMessage } from '../services/api';
 
 export function Chatbot() {
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef(null);
+
+  const [sessionId] = useState(() => crypto.randomUUID());
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -23,14 +26,14 @@ export function Chatbot() {
     setIsTyping(true);
     const timer1 = setTimeout(() => {
       setIsTyping(false);
-      setMessages([{ id: Date.now(), text: "Halo! Selamat datang di <b>Graha Cafe</b> ☕<br>Ada yang bisa saya bantu hari ini?", isUser: false }]);
+      setMessages([{ id: Date.now(), text: "Halo! Saya <b>Benny</b>, asisten digital Graha Cafe ☕<br>Ada yang bisa saya bantu hari ini?", isUser: false }]);
     }, 1500);
     return () => clearTimeout(timer1);
   }, []);
 
-  const handleSend = () => {
+  const handleSend = async () => {
     const text = inputText.trim();
-    if (!text) return;
+    if (!text || isTyping) return;
 
     // Add user message
     const userMsg = { id: Date.now(), text, isUser: true };
@@ -38,30 +41,24 @@ export function Chatbot() {
     setInputText('');
     setIsTyping(true);
 
-    // Simulate bot response
-    setTimeout(() => {
+    try {
+      // Call real API
+      const reply = await sendMessage(text, sessionId);
+      
+      setMessages(prev => [...prev, { 
+        id: Date.now() + 1, 
+        text: reply, 
+        isUser: false 
+      }]);
+    } catch (error) {
+      setMessages(prev => [...prev, { 
+        id: Date.now() + 1, 
+        text: error.message, 
+        isUser: false 
+      }]);
+    } finally {
       setIsTyping(false);
-      const lowerText = text.toLowerCase();
-      let reply = "";
-
-      if (lowerText.includes('menu') || lowerText.includes('pesan')) {
-        reply = "Kami punya Kopi Susu Graha, Caffe Latte, dan aneka Pastry. Mau pesan yang mana Kak? 🥐☕";
-      } else if (lowerText.includes('jam') || lowerText.includes('buka')) {
-        reply = "Graha Cafe buka setiap hari dari jam 08:00 pagi sampai 22:00 malam ya.";
-      } else if (lowerText.includes('lokasi') || lowerText.includes('dimana')) {
-        reply = "Lokasi kami ada di pusat kota, tepat di sebelah taman utama. Ditunggu kedatangannya!";
-      } else {
-        const randomReplies = [
-          "Menarik! Ada lagi yang bisa Graha Bot bantu?",
-          "Tentu kak, mohon ditunggu sebentar ya...",
-          "Boleh, nanti bisa langsung diinfokan ke barista kami di kasir 😊",
-          "Wah, itu pilihan yang pas buat menemani hari ini!"
-        ];
-        reply = randomReplies[Math.floor(Math.random() * randomReplies.length)];
-      }
-
-      setMessages(prev => [...prev, { id: Date.now() + 1, text: reply, isUser: false }]);
-    }, 1500);
+    }
   };
 
   return (
