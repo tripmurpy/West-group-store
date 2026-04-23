@@ -17,7 +17,7 @@ class ChatRequest(BaseModel):
     message: str
 
 class ChatResponse(BaseModel):
-    reply: str
+    replies: List[str]
     sources: List[str] = []
     session_id: str
 
@@ -38,14 +38,15 @@ def health_check():
 @router.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):
     try:
-        reply, sources = await generate_chat_response(request.message, request.session_id)
+        replies, sources = await generate_chat_response(request.message, request.session_id)
         return ChatResponse(
-            reply=reply,
+            replies=replies,
             sources=sources,
             session_id=request.session_id
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 
 # ──────────────────────────────────────────────────────────

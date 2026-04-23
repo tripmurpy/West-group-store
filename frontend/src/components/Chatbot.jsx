@@ -23,13 +23,36 @@ export function Chatbot() {
 
   // Initial greeting
   useEffect(() => {
-    setIsTyping(true);
-    const timer1 = setTimeout(() => {
+    const showGreeting = async () => {
+      setIsTyping(true);
+      await new Promise(r => setTimeout(r, 1000));
       setIsTyping(false);
-      setMessages([{ id: Date.now(), text: "Halo! Saya <b>Benny</b>, asisten digital Graha Cafe ☕<br>Ada yang bisa saya bantu hari ini?", isUser: false }]);
-    }, 1500);
-    return () => clearTimeout(timer1);
+      setMessages([{ id: Date.now(), text: "Halo Kak! 👋 Selamat datang di Graha Cafe!", isUser: false }]);
+      
+      await new Promise(r => setTimeout(r, 500));
+      setIsTyping(true);
+      await new Promise(r => setTimeout(r, 1200));
+      setIsTyping(false);
+      setMessages(prev => [...prev, { 
+        id: Date.now() + 1, 
+        text: "Kenalin, aku <b>Benny</b>, sahabat digital Kakak di sini. ☕✨", 
+        isUser: false 
+      }]);
+
+      await new Promise(r => setTimeout(r, 400));
+      setIsTyping(true);
+      await new Promise(r => setTimeout(r, 1000));
+      setIsTyping(false);
+      setMessages(prev => [...prev, { 
+        id: Date.now() + 2, 
+        text: "Ada yang bisa aku bantu hari ini? Mau tanya menu favorit atau reservasi tempat?", 
+        isUser: false 
+      }]);
+    };
+
+    showGreeting();
   }, []);
+
 
   const handleSend = async () => {
     const text = inputText.trim();
@@ -42,17 +65,33 @@ export function Chatbot() {
     setIsTyping(true);
 
     try {
-      // Call real API
-      const reply = await sendMessage(text, sessionId);
+      // Call real API - now returns a list of replies
+      const replies = await sendMessage(text, sessionId);
       
-      setMessages(prev => [...prev, { 
-        id: Date.now() + 1, 
-        text: reply, 
-        isUser: false 
-      }]);
+      // Process each reply bubble with a small delay for natural feel
+      for (let i = 0; i < replies.length; i++) {
+        // Show typing indicator before each bubble (except maybe the first one if it's instant)
+        if (i > 0) {
+          setIsTyping(true);
+          await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 500));
+        }
+        
+        setIsTyping(false);
+        setMessages(prev => [...prev, { 
+          id: Date.now() + i + 1, 
+          text: replies[i], 
+          isUser: false 
+        }]);
+        
+        // Brief pause after showing a bubble before starting the next one's "typing"
+        if (i < replies.length - 1) {
+          await new Promise(resolve => setTimeout(resolve, 300));
+        }
+      }
     } catch (error) {
+      setIsTyping(false);
       setMessages(prev => [...prev, { 
-        id: Date.now() + 1, 
+        id: Date.now() + 999, 
         text: error.message, 
         isUser: false 
       }]);
@@ -60,6 +99,7 @@ export function Chatbot() {
       setIsTyping(false);
     }
   };
+
 
   return (
     <div className="w-full h-full sm:w-[400px] sm:h-[85vh] bg-white sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col relative border border-[var(--color-latte-200)]">
