@@ -1,101 +1,222 @@
-# 📦 Chatbots‑Store – Your AI Bot Marketplace
+# 🤖 Benny — The AI Customer Service Bestie for Gen Z
 
-Welcome to **Chatbots‑Store**, the vibrant playground where developers, product teams, and hobbyists can discover, test, and embed a growing catalog of AI‑powered chatbots. Think of it as an app‑store for conversational agents—each bot is ready‑to‑run, fully **customizable**, and backed by cutting‑edge Retrieval‑Augmented Generation (RAG) to keep conversations context‑aware and super relevant.
+> **Forget robotic replies. Benny is your brand's most friendly, always-on customer service agent — built for the generation that can spot a corporate script from a mile away.**
+
+<p align="center">
+  <img src="document/assets/ui-chatbot.jpeg" alt="Benny Chat UI" width="700"/>
+</p>
 
 ---
 
-## 🚀 Why Chatbots‑Store?
+## ✨ Apa Itu Benny?
 
-| ✅ Friendly startup vibe | 🎯 What you get |
+**Benny** adalah AI Customer Service Chatbot generasi berikutnya yang dirancang khusus untuk bisnis yang ingin terhubung dengan pelanggan Gen Z dan Millennial secara autentik. Bukan sekadar chatbot biasa — Benny hadir sebagai *digital bestie* yang memahami konteks bisnis kamu secara mendalam, merespons dengan gaya bahasa yang hangat, relatable, dan tetap profesional.
+
+Benny dibangun di atas arsitektur **Retrieval-Augmented Generation (RAG)**, memastikan setiap jawaban bukan sekadar tebakan model — melainkan informasi yang akurat, relevan, dan bersumber langsung dari knowledge base bisnis kamu.
+
+**Powered by Qwen Flash** — model bahasa generasi terbaru yang menghadirkan respons cepat, cerdas, dan efisien untuk skala enterprise sekalipun.
+
+---
+
+## 🎯 Dibuat untuk Apa?
+
+Benny menjawab satu pertanyaan penting yang dihadapi bisnis modern:
+
+> *"Bagaimana cara memberikan layanan pelanggan yang cepat, konsisten, dan terasa manusiawi — tanpa menambah beban tim support?"*
+
+### Benny adalah solusinya. Benny bisa:
+
+| Kemampuan | Detail |
 |---|---|
-| **Instant discovery** – Browse a curated list of bots (e‑commerce, support, entertainment, etc.) with live demos. | **One‑click integration** – Grab a snippet or API key and embed the bot anywhere (web, mobile, Slack). |
-| **RAG‑powered smarts** – Every bot can tap into your own data (FAQs, product catalogs, docs) via Supabase pgvector, delivering answers that feel *personal* rather than generic. | **Open‑source core** – The backend is built with Python, FastAPI, Qwen embeddings, and Supabase, so you can fork, extend, or host it yourself. |
-| **Community‑driven** – Share your own bots, rate others, and watch the marketplace evolve. | **Analytics dashboard** – Track usage, latency, and user feedback to iterate fast. |
-
-Our promise: **No heavy‑lifting, just plug‑and‑play bots that learn from your data**.
-
----
-
-## 🛠️ Core Stack & RAG Powered Personalization
-
-- **Language & Framework** – Python 3.11, FastAPI for ultra‑fast async APIs.
-- **Embedding Model** – Qwen‑Embedding (high‑quality multilingual vectors).
-- **Vector Store** – Supabase pgvector, secure and server‑less, stores document embeddings for low‑latency similarity search.
-- **RAG Pipeline** –
-  1. **Ingestion** – `rag_engine.py` parses documents, chunks them (≈500 tokens), and generates embeddings.
-  2. **Storage** – Embeddings are upserted into a Supabase table `vectors` with metadata (source, chunk index).
-  3. **Retrieval** – On query, the service fetches top‑k similar chunks via SQL `SELECT * FROM vectors ORDER BY embedding <=> query_embedding LIMIT k`.
-  4. **Generation** – Retrieved context is passed to the LLM (Qwen‑Chat) for a final, context‑aware response.
-- **Testing** – `test_rag.py` provides end‑to‑end integration tests ensuring the pipeline works out‑of‑the‑box.
+| 💬 **Menjawab pertanyaan pelanggan** | FAQ, harga, menu, jadwal, kebijakan — semua dijawab akurat berdasarkan data bisnis kamu |
+| 🧠 **Mengingat konteks percakapan** | Multi-turn conversation yang terasa natural, bukan satu arah |
+| 🎨 **Beradaptasi dengan persona brand** | Tone, gaya bahasa, dan kepribadian bisa dikustomisasi penuh |
+| ⚡ **Respons instan 24/7** | Tidak ada jeda, tidak ada antrean, tidak ada hari libur |
+| 📚 **Belajar dari dokumen bisnis kamu** | Upload menu, SOP, FAQ — Benny akan membacanya dan menjawab berdasarkan konten tersebut |
 
 ---
 
-## 📦 Getting Started
+## 🖼️ Tampilan Antarmuka
 
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/your‑org/chatbots-store.git
-   cd chatbots-store
-   ```
-2. **Set up environment** (using `venv` or `conda`)
-   ```bash
-   python -m venv .venv
-   .\.venv\Scripts\activate   # Windows
-   pip install -r requirements.txt
-   ```
-3. **Configure Supabase**
-   - Create a Supabase project.
-   - Enable the `pgvector` extension.
-   - Add the following env vars to a `.env` file:
-     ```
-     SUPABASE_URL=your-supabase-url
-     SUPABASE_KEY=your-anon-or-service-key
-     ```
-4. **Run the API**
-   ```bash
-   uvicorn backend.api.routes:app --reload
-   ```
-   The server will be available at `http://127.0.0.1:8000`.
+### Chat Interface — Clean, Modern & Gen Z-Friendly
+
+<p align="center">
+  <img src="document/assets/chat-3.jpeg" alt="Benny Live Chat" width="700"/>
+</p>
+
+### Benny in Action — Smart Reply System
+
+<p align="center">
+  <img src="document/assets/reply bot.jpeg" alt="Benny Reply System" width="700"/>
+</p>
 
 ---
 
-## 🔌 Integrating a Bot
+## 🏗️ Arsitektur RAG — Di Balik Kecerdasan Benny
 
-Each bot exposes a simple HTTP endpoint:
+Benny bukan sekadar wrapper LLM. Di balik layar, terdapat pipeline RAG yang terstruktur dan skalabel:
+
+```
+[ Dokumen Bisnis ]
+       │
+       ▼
+[ Parsing & Chunking ]        ← Dokumen dipotong jadi potongan kecil yang bermakna
+       │
+       ▼
+[ Qwen Embedding Model ]      ← Setiap potongan diubah jadi vektor numerik
+       │
+       ▼
+[ Supabase pgvector Store ]   ← Vektor disimpan di database untuk pencarian cepat
+       │
+       ▼ (Saat User Bertanya)
+[ Query Embedding ]           ← Pertanyaan user diubah menjadi vektor
+       │
+       ▼
+[ Similarity Search (Top-K) ] ← Sistem mencari konteks paling relevan
+       │
+       ▼
+[ Qwen Flash LLM ]            ← Konteks + pertanyaan → jawaban yang akurat & natural
+       │
+       ▼
+[ Benny's Response 💬 ]
+```
+
+### Komponen Utama
+
+| Layer | Teknologi | Peran |
+|---|---|---|
+| **Backend API** | Python 3.11 + FastAPI | Mengorkestrasi semua layanan, ultra-fast async |
+| **Embedding** | Qwen Embedding Model | Mengubah teks jadi vektor semantik berkualitas tinggi |
+| **Vector Store** | Supabase pgvector | Menyimpan & mencari embedding secara efisien |
+| **LLM Engine** | **Qwen Flash** | Model utama yang menghasilkan respons akhir |
+| **RAG Pipeline** | LangChain Orchestration | Menyatukan retrieval + generation dalam satu alur |
+| **Frontend** | HTML / Tailwind CSS | UI chat yang responsif dan modern |
+
+---
+
+## ⚡ Kenapa Qwen Flash?
+
+**Qwen Flash** dipilih bukan tanpa alasan:
+
+- 🚀 **Blazing Fast** — Latensi rendah, cocok untuk real-time customer service
+- 🧠 **Highly Capable** — Memahami konteks panjang dan nuansa bahasa Indonesia maupun Inggris
+- 💰 **Cost-Efficient** — Performa tinggi dengan biaya inferensi yang kompetitif
+- 🌏 **Multilingual** — Native support untuk Bahasa Indonesia dan bahasa regional lainnya
+
+---
+
+## 🚀 Cara Menjalankan
+
+### 1. Clone Repository
+```bash
+git clone https://github.com/your-org/chatbots-store.git
+cd chatbots-store
+```
+
+### 2. Setup Environment
+```bash
+python -m venv .venv
+.\.venv\Scripts\activate   # Windows
+pip install -r requirements.txt
+```
+
+### 3. Konfigurasi Environment Variables
+Buat file `.env` di root project:
+```env
+SUPABASE_URL=your-supabase-url
+SUPABASE_KEY=your-anon-or-service-key
+DASHSCOPE_API_KEY=your-qwen-api-key
+```
+
+### 4. Ingest Dokumen Bisnis
+```bash
+python backend/services/rag_engine.py
+```
+
+### 5. Jalankan Server
+```bash
+uvicorn backend.api.routes:app --reload
+```
+
+Server tersedia di `http://127.0.0.1:8000` 🟢
+
+---
+
+## 🔌 Integrasi API
+
+Benny mengekspos endpoint yang sederhana dan siap pakai:
+
 ```http
-POST /api/bot/{bot_id}
+POST /api/chat
 Content-Type: application/json
 
-{ "message": "Your user query" }
-```
-The response contains the bot’s answer and optionally the retrieved source chunks.
-
-Add the snippet to your frontend (React, Vue, vanilla JS):
-```javascript
-fetch('http://localhost:8000/api/bot/123', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ message: userInput })
-})
-  .then(r => r.json())
-  .then(data => displayChat(data.answer));
+{
+  "message": "Hei, menu kopi apa yang paling recommended?",
+  "session_id": "user-123"
+}
 ```
 
----
-
-## 🤝 Contributing
-
-We love community contributions! Check out the `CONTRIBUTING.md` for guidelines on:
-- Adding new bots to the catalog.
-- Improving the RAG pipeline (better chunking, alternative embedding models).
-- Writing tests or benchmarks.
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License** – feel free to use, modify, and ship it anywhere.
+**Response:**
+```json
+{
+  "answer": "Hei! Rekomen banget coba Caramel Macchiato kita — best seller minggu ini! ☕ Mau hot atau iced?",
+  "sources": ["menu.pdf - halaman 3"],
+  "session_id": "user-123"
+}
+```
 
 ---
 
-*Happy building! Let’s make conversations smarter, together.*
+## 📁 Struktur Project
+
+```
+chatbots-store/
+├── backend/
+│   ├── api/
+│   │   └── routes.py           # FastAPI endpoints
+│   ├── services/
+│   │   ├── llm_service.py      # Qwen Flash integration
+│   │   ├── rag_engine.py       # RAG pipeline core
+│   │   └── embedding_service.py
+│   └── test_bestie.py          # Pengujian persona & RAG
+├── document/
+│   └── assets/                 # Screenshot & media
+├── frontend/
+│   └── index.html              # Chat UI
+├── .env.example
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 📊 Mengapa RAG, Bukan Fine-Tuning?
+
+| | RAG (Benny) | Fine-Tuning |
+|---|---|---|
+| **Update data** | Instan — upload dokumen baru | Butuh retraining berjam-jam |
+| **Akurasi** | Tinggi — berbasis sumber yang jelas | Bisa hallucinate |
+| **Biaya** | Efisien | Mahal secara komputasi |
+| **Transparansi** | Bisa lihat sumber jawaban | Black box |
+| **Cocok untuk** | Bisnis dengan data yang sering berubah | Model dengan kebutuhan sangat spesifik |
+
+---
+
+## 🤝 Kontribusi
+
+Kami terbuka untuk kontribusi! Cek `CONTRIBUTING.md` untuk panduan:
+- Menambahkan fitur baru ke pipeline RAG
+- Meningkatkan persona dan sistem prompt Benny
+- Menulis test case & benchmarking performa
+
+---
+
+## 📜 Lisensi
+
+Project ini dilisensikan di bawah **MIT License** — bebas digunakan, dimodifikasi, dan didistribusikan.
+
+---
+
+<p align="center">
+  <strong>Built with ❤️ — Benny is not just a chatbot. Benny is your brand's best friend.</strong>
+</p>

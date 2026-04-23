@@ -21,30 +21,35 @@ export function Chatbot() {
     scrollToBottom();
   }, [messages, isTyping]);
 
+  const hasGreeted = useRef(false);
+
   // Initial greeting
   useEffect(() => {
+    if (hasGreeted.current) return;
+    hasGreeted.current = true;
+
     const showGreeting = async () => {
       setIsTyping(true);
       await new Promise(r => setTimeout(r, 1000));
       setIsTyping(false);
-      setMessages([{ id: Date.now(), text: "Halo Kak! 👋 Selamat datang di Graha Cafe!", isUser: false }]);
+      setMessages([{ id: 'greet-1', text: "Halo Kak! 👋 Selamat datang di Graha Cafe!", isUser: false }]);
       
+      await new Promise(r => setTimeout(r, 600));
+      setIsTyping(true);
+      await new Promise(r => setTimeout(r, 1500));
+      setIsTyping(false);
+      setMessages(prev => [...prev, { 
+        id: 'greet-2', 
+        text: "Kenalin, aku <b>Benny</b>, sahabat digital Kakak di sini. ☕✨", 
+        isUser: false 
+      }]);
+
       await new Promise(r => setTimeout(r, 500));
       setIsTyping(true);
       await new Promise(r => setTimeout(r, 1200));
       setIsTyping(false);
       setMessages(prev => [...prev, { 
-        id: Date.now() + 1, 
-        text: "Kenalin, aku <b>Benny</b>, sahabat digital Kakak di sini. ☕✨", 
-        isUser: false 
-      }]);
-
-      await new Promise(r => setTimeout(r, 400));
-      setIsTyping(true);
-      await new Promise(r => setTimeout(r, 1000));
-      setIsTyping(false);
-      setMessages(prev => [...prev, { 
-        id: Date.now() + 2, 
+        id: 'greet-3', 
         text: "Ada yang bisa aku bantu hari ini? Mau tanya menu favorit atau reservasi tempat?", 
         isUser: false 
       }]);
