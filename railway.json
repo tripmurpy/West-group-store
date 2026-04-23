@@ -7,6 +7,7 @@
     "startCommand": "bash start.sh",
     "restartPolicyType": "ON_FAILURE",
     "healthcheckPath": "/",
-    "healthcheckTimeout": 100
+    "healthcheckTimeout": 300,
+    "numReplicas": 1
   }
 }
